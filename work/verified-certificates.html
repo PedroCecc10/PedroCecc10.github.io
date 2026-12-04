@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates anyone can verify · Pedro Ceccarelli</title>
+<meta name="description" content="A public certificate registry for an online business school: one ID and page per certificate, issued automatically, verifiable by anyone.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/verified-certificates.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="Certificates anyone can verify · Pedro Ceccarelli">
+<meta property="og:description" content="A public certificate registry for an online business school: one ID and page per certificate, issued automatically, verifiable by anyone.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/verified-certificates.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/verified-certificates.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Certificates anyone can verify, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/verified-certificates.jpg">
+<meta name="twitter:image:alt" content="Certificates anyone can verify, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/verified-certificates.html#article",
+   "headline": "Certificates anyone can verify",
+   "description": "A public certificate registry for an online business school: one ID and page per certificate, issued automatically, verifiable by anyone.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/verified-certificates.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/verified-certificates.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-10-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Certificates anyone can verify",
+     "item": "https://pedrocecc10.github.io/work/verified-certificates.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>Certificates anyone can verify</h1>
+    <p class="summary">Course certificates used to be PDFs sent by Gmail, with no way for an employer to check one. I built a public registry where every certificate has an ID and its own page.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Designed, built and rolled it out</dd></div>
+        <div><dt>When</dt><dd>October 2026</dd></div>
+        <div><dt>Stack</dt><dd>Vercel (Node API routes), Supabase (Postgres), Three.js, Zapier, Google Docs + Apps Script, Klaviyo. Live at <a href="https://verify.augment.org">verify.augment.org</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>Certificates were PDFs sent by Gmail from 25 separate Zaps (automations in Zapier, a no-code tool). Nobody outside the school could check that a certificate was real.</p>
+<p>And 22 of the 27 email texts carried a LinkedIn link that had never worked: it contained a literal placeholder instead of the real value.</p></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<ul>
+<li>A public verification site. Every certificate has an ID in the format AUG-2026-XXXXXX and its own page.</li>
+<li>A registry database in Supabase, a hosted Postgres database.</li>
+<li>A 3D certificate card you can tilt, built with Three.js.</li>
+<li>A "My Certifications" gallery inside the student community.</li>
+<li>Sign-in by emailed code to download the PDF.</li>
+<li>The certificate email moved from Gmail to Klaviyo, the email platform.</li>
+<li>All 25 Zaps rewritten with a small command-line tool I wrote for editing Zaps.</li>
+<li>A script that prints the ID on 24 certificate templates.</li>
+</ul></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How it works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Course completed</b><p class="nd">A student completes a course.</p></div></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Issue the ID</b><p class="nd">The course's Zap calls the issue endpoint. It creates one ID per person and programme, however many times it is called.</p><span class="tags"><span class="tag">Zapier</span></span></div></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Fill the certificate</b><p class="nd">Google Docs fills the certificate template with the ID printed on it.</p><span class="tags"><span class="tag">Google Docs</span></span></div></li>
+<li class="step"><div class="node"><span class="n">4</span><b class="nl">Store the PDF</b><p class="nd">The PDF is stored in a private bucket.</p></div></li>
+<li class="step"><div class="node"><span class="n">5</span><b class="nl">Email the link</b><p class="nd">Klaviyo emails the student their link, with Share and LinkedIn buttons.</p><span class="tags"><span class="tag">Klaviyo</span></span></div></li>
+<li class="fork fan" style="--n:2"><ol class="branches"><li><div class="node" data-kind="result"><span class="n">6a</span><b class="nl">Public page</b><p class="nd">Anyone can open the certificate's page and see whether it is valid or revoked.</p></div></li><li><div class="node" data-kind="result"><span class="n">6b</span><b class="nl">PDF download</b><p class="nd">The holder signs in with an emailed code to download the PDF.</p></div></li></ol></li>
+</ol>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>1 evening</b><span>from idea to the first working site, on 20 October</span></li><li><b data-count>5 min</b><span>to switch all 25 Zaps over, on 28 October</span></li><li><b data-count>16 s</b><span>from “lesson marked complete” to certificate issued, in a timed test. Email arrived at 27 s, PDF ready at 70 s.</span></li><li><b data-count>49</b><span>valid certificates across 15 programmes in the registry the day after launch. The first 24 hours: 27 certificates, all valid with a PDF, no failed runs.</span></li></ul>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag"><p>The PDFs still come from Google Docs templates, and that is the slowest step. Generating them in code is the next change.</p></div></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <h2 style="margin-bottom:1.75rem">Pictures</h2>
+  
+<div class="figs two">
+<figure><picture><source type="image/webp" srcset="../assets/img/certificate-artwork-800.webp 800w, ../assets/img/certificate-artwork.webp 1200w" sizes="(min-width: 900px) 600px, 100vw"><img src="../assets/img/certificate-artwork.jpg" alt="Top of a certificate of completion for the AI Strategy course, with a placeholder name" width="1200" height="580" loading="lazy" decoding="async"></picture><figcaption>Certificate artwork, shown with the template's placeholder name</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="../assets/img/verify-og-800.webp 800w, ../assets/img/verify-og.webp 1200w" sizes="(min-width: 900px) 600px, 100vw"><img src="../assets/img/verify-og.jpg" alt="Share image of the verification site: Verified certificate, check any certificate ID at verify.augment.org" width="1200" height="630" loading="lazy" decoding="async"></picture><figcaption>The share image people see when a certificate link is posted</figcaption></figure>
+</div>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="ai-visibility.html"><span class="mono">Previous</span><strong>Fixing what ChatGPT says about us</strong></a>
+      <a href="ads-reporting.html"><span class="mono">Next</span><strong>Proving a new data pipeline before trusting it</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving 39K tasks a month off Zapier · Pedro Ceccarelli</title>
+<meta name="description" content="How I moved live-session sign-ups and reminders from Zapier to a Cloudflare Worker, proved it in shadow mode, and switched over with no gap and no duplicates.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/zapier-to-worker.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="Moving 39K tasks a month off Zapier · Pedro Ceccarelli">
+<meta property="og:description" content="How I moved live-session sign-ups and reminders from Zapier to a Cloudflare Worker, proved it in shadow mode, and switched over with no gap and no duplicates.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/zapier-to-worker.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/zapier-to-worker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moving 39K tasks a month off Zapier, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/zapier-to-worker.jpg">
+<meta name="twitter:image:alt" content="Moving 39K tasks a month off Zapier, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/zapier-to-worker.html#article",
+   "headline": "Moving 39K tasks a month off Zapier",
+   "description": "How I moved live-session sign-ups and reminders from Zapier to a Cloudflare Worker, proved it in shadow mode, and switched over with no gap and no duplicates.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/zapier-to-worker.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/zapier-to-worker.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-11-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Moving 39K tasks a month off Zapier",
+     "item": "https://pedrocecc10.github.io/work/zapier-to-worker.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>Moving 39K tasks a month off Zapier</h1>
+    <p class="summary">The automations behind our live-session sign-ups and reminders used more of our Zapier account than anything else and failed about 200 times a month. I rebuilt them as a small service, proved it matched, and switched over with no gap.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Designed, built and rolled it out</dd></div>
+        <div><dt>When</dt><dd>November 2026</dd></div>
+        <div><dt>Stack</dt><dd>Cloudflare Workers, D1 (SQLite), cron, Zoom, HubSpot, Klaviyo, BigQuery</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>Zapier is a no-code automation tool. Each automation is a "Zap", and every step it runs counts as a task. The Zaps behind live-session sign-ups and reminders used about 39K of our roughly 99K Zapier tasks a month. That is 43%.</p>
+<p>The sign-up Zap ran about 2,200 times a month and spent 11 to 12 tasks on every sign-up. It failed about 200 times a month, mostly on a Zoom registration error that hit after about 8 tasks were already spent.</p>
+<p>The old path also had known bugs:</p>
+<ul>
+<li>Text was cut at 255 characters.</li>
+<li>A reminder step checked only one record per hour.</li>
+<li>A loop stopped at 500 rows.</li>
+<li>Nothing stopped the same person from being registered twice.</li>
+</ul></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<p>New routes on a Cloudflare Worker the company already ran. A Worker is a small program that runs on Cloudflare's servers and answers web requests. Next to it: D1, Cloudflare's SQLite database, and a cron job, a timer that runs every 5 minutes.</p>
+<p>I added a three-way switch: <b>forward</b> (pass everything to the old Zaps), <b>shadow</b> (run both and compare) and <b>live</b>. Rolling back is one setting.</p></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How it works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="fork merge" style="--n:2"><ol class="branches"><li><div class="node" data-kind="start"><span class="n">1a</span><b class="nl">Community RSVP</b><p class="nd">A member RSVPs in the community</p></div></li><li><div class="node" data-kind="start"><span class="n">1b</span><b class="nl">Landing-page form</b><p class="nd">Someone fills in a landing-page form</p></div></li></ol></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Worker takes it in</b><p class="nd">Both post to the worker. It writes a row to D1 and drops duplicates.</p><span class="tags"><span class="tag">D1</span></span></div></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Register in Zoom</b><p class="nd">It registers the person in Zoom and gets their personal join link.</p><span class="tags"><span class="tag">Zoom</span></span></div></li>
+<li class="fork fan merge" style="--n:2"><ol class="branches"><li><div class="node"><span class="n">4a</span><b class="nl">Update the CRM</b><p class="nd">It creates or updates the contact in HubSpot, the CRM.</p><span class="tags"><span class="tag">HubSpot</span></span></div></li><li><div class="node"><span class="n">4b</span><b class="nl">Confirm by email</b><p class="nd">It sends a "Registered" event to Klaviyo, the email platform, which sends the confirmation.</p><span class="tags"><span class="tag">Klaviyo</span></span></div></li></ol></li>
+<li class="step"><div class="node"><span class="n">5</span><b class="nl">Attribution row</b><p class="nd">It writes an attribution row to BigQuery, Google's data warehouse.</p><span class="tags"><span class="tag">BigQuery</span></span></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">6</span><b class="nl">Reminders</b><p class="nd">Every 5 minutes the cron finds reminders that are due (1 week, 1 day, day-of, 10 minutes before), sends the events and ticks them off.</p><span class="tags"><span class="tag">cron</span></span></div></li>
+</ol>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>How I proved it</h2>
+    <div class="prose">
+<p>Before switching, I ran a regression test of 206 requests against the routes that already existed. Every response came back byte-identical.</p>
+<p>Then I ran shadow mode: the worker processed real sign-ups next to the Zaps. It matched 60 of 62. Both misses came from one landing page that had not been re-pointed to the worker yet.</p></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>236</b><span>sign-ups in the first 24 hours after go-live on 5 November (138 from the community, 98 from landing pages)</span></li><li><b data-count>0</b><span>worker errors in those 24 hours, with no gap and no duplicates at the switch</span></li><li><b data-count>60 / 62</b><span>real sign-ups matched in shadow mode before the switch</span></li><li><b data-count>206</b><span>regression requests with byte-identical responses on the existing routes</span></li></ul><p class="note" data-reveal style="margin-top:1.25rem">The old Zaps were retired on 25 November. Expected effect, a projection and not yet measured: about a third fewer Zapier tasks a month.</p>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag">
+<p>Three weeks in, the reminder tick-off broke for sessions with more than 99 people. D1 allows at most 100 bound parameters in one statement, and I had sent all the ids at once. I fixed it the same day by batching 90 ids per statement.</p>
+<p>The first version also had no alerting, so a failure could have gone unnoticed. I built failure alerts after launch. They should have shipped with the first version.</p>
+</div></div>
+  </div>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="zap-village.html"><span class="mono">Previous</span><strong>Zap Village</strong></a>
+      <a href="landing-pages.html"><span class="mono">Next</span><strong>Landing pages from a text file and a photo</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

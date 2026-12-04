@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An email system that checks itself · Pedro Ceccarelli</title>
+<meta name="description" content="An audit of 51 live Klaviyo flows, a flow map you can read top-down, and an email studio that checks every email before upload.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/email-system.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="An email system that checks itself · Pedro Ceccarelli">
+<meta property="og:description" content="An audit of 51 live Klaviyo flows, a flow map you can read top-down, and an email studio that checks every email before upload.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/email-system.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/email-system.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An email system that checks itself, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/email-system.jpg">
+<meta name="twitter:image:alt" content="An email system that checks itself, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/email-system.html#article",
+   "headline": "An email system that checks itself",
+   "description": "An audit of 51 live Klaviyo flows, a flow map you can read top-down, and an email studio that checks every email before upload.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/email-system.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/email-system.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-11-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "An email system that checks itself",
+     "item": "https://pedrocecc10.github.io/work/email-system.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>An email system that checks itself</h1>
+    <p class="summary">Our automated emails could reach the wrong people, and some live emails had defects nobody had caught. I audited every flow, fixed the logic, and built a studio that checks each email before it goes up.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Audit, fixes and tooling</dd></div>
+        <div><dt>When</dt><dd>October to November 2026</dd></div>
+        <div><dt>Stack</dt><dd>Klaviyo, MJML, Playwright, Node, Vercel</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>Flows are automated email sequences in Klaviyo, the email platform. Ours could email the wrong people.</p>
+<p>Eight conditional splits in three flows excluded nobody. The rule read "not in list A OR not in list B". Anyone missing from either list passes, which is almost everyone.</p>
+<p>Live emails also had defects: a name tag with no fallback, a 3.8 MB image, missing alt text, and a dead link.</p></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<h3 style="margin-top:0">An audit and a flow map</h3>
+<p>I audited all 51 live flows and drew a flow map: a small web dashboard where you pick a purchase and read, top to bottom, which group the buyer joins, which lists they land on, and which emails start or stop. It covers the checkout and upsell journeys.</p>
+<h3>An email studio</h3>
+<p>Emails are written in MJML, a markup language that builds into email-safe HTML, from 5 templates. An automatic check runs before anything is uploaded.</p></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How the studio works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Brief</b></div></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Template and copy</b><p class="nd">Start from a template and write the copy.</p><span class="tags"><span class="tag">MJML</span></span></div></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Build</b><p class="nd">Build the email-safe HTML.</p><span class="tags"><span class="tag">MJML</span></span></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">4</span><b class="nl">Automatic checks</b><p class="nd">Size under Gmail's 102 KB clipping limit, unsubscribe link and postal address present, every link and image loads, alt text, merge tags have fallbacks, nothing overflows at phone width.</p></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">5</span><b class="nl">Screenshots</b><p class="nd">Phone and desktop screenshots, taken with Playwright (a tool that drives a browser).</p><span class="tags"><span class="tag">Playwright</span></span></div></li>
+<li class="step"><div class="node"><span class="n">6</span><b class="nl">Upload</b><p class="nd">Upload to Klaviyo through the API and verify the stored bytes match.</p><span class="tags"><span class="tag">Klaviyo</span></span></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">7</span><b class="nl">Test send</b><p class="nd">With rollback by template id.</p><span class="tags"><span class="tag">Klaviyo</span></span></div></li>
+</ol>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>8</b><span>broken splits fixed in 3 flows, plus filters on 2 more</span></li><li><b data-count>51</b><span>live flows audited</span></li><li><b data-count>8 + 13</b><span>reminder emails rebuilt in one day, and 13 more restyled the same evening</span></li></ul><p class="note" data-reveal style="margin-top:1.25rem">A buyers list, synced daily, now keeps customers out of lead and sales emails.</p>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag"><p>The "phone rendering" check is a screenshot plus an overflow test. It is not a test on real devices and real mail apps.</p></div></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <h2 style="margin-bottom:1.75rem">Pictures</h2>
+  
+<div class="figs email">
+<figure class="tall"><picture><source type="image/webp" srcset="../assets/img/email-mobile.webp"><img src="../assets/img/email-mobile.jpg" alt="Phone screenshot of a Welcome Call reminder email: header, short text, a Join the Call button, footer" width="750" height="1834" loading="lazy" decoding="async"></picture><figcaption>Studio output, phone width. Header photo blurred for this page.</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="../assets/img/email-desktop.webp"><img src="../assets/img/email-desktop.jpg" alt="Desktop screenshot of the same Welcome Call reminder email" width="900" height="1621" loading="lazy" decoding="async"></picture><figcaption>The same email at desktop width</figcaption></figure>
+</div>
+<figure style="margin-top:1.5rem"><picture><source type="image/webp" srcset="../assets/img/flow-map.webp"><img src="../assets/img/flow-map.jpg" alt="Flow map dashboard read top-down: what they buy, the community group they join, then the email lists and events in the order they happen" width="920" height="1220" loading="lazy" style="max-width:min(100%, 640px);margin-inline:auto" decoding="async"></picture><figcaption style="text-align:center">Flow map for one purchase, read top-down. Course and instructor names covered for this page.</figcaption></figure>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="ads-reporting.html"><span class="mono">Previous</span><strong>Proving a new data pipeline before trusting it</strong></a>
+      <a href="zap-village.html"><span class="mono">Next</span><strong>Zap Village</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

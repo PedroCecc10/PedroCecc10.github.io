@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing pages from a text file and a photo · Pedro Ceccarelli</title>
+<meta name="description" content="How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/landing-pages.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="Landing pages from a text file and a photo · Pedro Ceccarelli">
+<meta property="og:description" content="How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/landing-pages.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/landing-pages.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Landing pages from a text file and a photo, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/landing-pages.jpg">
+<meta name="twitter:image:alt" content="Landing pages from a text file and a photo, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/landing-pages.html#article",
+   "headline": "Landing pages from a text file and a photo",
+   "description": "How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/landing-pages.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/landing-pages.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-11-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Landing pages from a text file and a photo",
+     "item": "https://pedrocecc10.github.io/work/landing-pages.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* Page-only: a schematic wireframe of the session-page template. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wire { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .wire { grid-template-columns: 2.1fr 1fr; } }
+.wf { border: var(--line) solid var(--ink); border-radius: var(--r-card); padding: 10px; background: var(--paper); min-width: 0; }
+.wf-name { font-size: 0.8125rem; color: var(--ink-2); margin: -2px 2px 8px; }
+.wf-grid { display: grid; gap: 8px; }
+.wf-cols { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .wf-cols { grid-template-columns: 1.5fr 1fr; } .wf-cols.even { grid-template-columns: 1fr 1.5fr; } }
+.wf-learn { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.s { position: relative; border: var(--line) solid var(--ink); border-radius: 6px; padding: 6px 8px; font-size: 0.78rem; line-height: 1.3; background: var(--paper); min-width: 0; overflow-wrap: anywhere; }
+.s small { display: block; color: var(--ink-2); font-size: 0.72rem; }
+.s.fix { border: 1px dashed var(--edge); color: var(--ink-2); background: var(--paper-2); }
+.s.img {
+  min-height: 64px; display: flex; align-items: flex-end;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.75px), var(--edge) calc(50% - 0.75px), var(--edge) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--edge) calc(50% - 0.75px), var(--edge) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    var(--paper);
+}
+.s.img span { background: var(--paper); padding: 0 3px; }
+.s.hero { min-height: 92px; }
+.s.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.s.dark small { color: #bdbdbd; }
+.s.dark .s { color: var(--ink); }
+.s.dark .s small { color: var(--ink-2); }
+.s.dark .s.hidden { background: var(--paper); border-color: var(--paper); border-width: var(--line); }
+.s.hidden { border-style: dashed; border-color: var(--ink); }
+.wf-form { display: grid; gap: 6px; }
+.wf-card { display: grid; gap: 6px; grid-template-columns: 1fr; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; font-size: 0.875rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; }
+.legend .k1 { border: var(--line) solid var(--ink); }
+.legend .k2 { border: 1px dashed var(--edge); background: var(--paper-2); }
+.legend .k3 { border: var(--line) dashed var(--ink); }
+</style>
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>Landing pages from a text file and a photo</h1>
+    <p class="summary">Every live session gets its own registration page. Each one used to be a hand-made copy of the last. I built a pipeline that turns the speaker's event text and photo into a finished draft page, checks that sign-ups reach the right session, and ties every sign-up to its source in the warehouse.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Designed, built and ran it</dd></div>
+        <div><dt>When</dt><dd>July to November 2026</dd></div>
+        <div><dt>Stack</dt><dd>Framer Server API, Figma, Node, Swift (Core Image), Cloudflare Workers, BigQuery, Klaviyo, Zoom</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>Augment runs live sessions with outside speakers. Each session has a registration page on our event site, built in Framer, a visual site builder. Ads and posts point at that page.</p>
+<p>A new page was made by duplicating an older one in the editor and retyping it. The text and photos exist twice, once for the desktop layout and once for the phone layout, so every edit had to be made in both.</p>
+<p>The copy also looked finished when it was not. I checked what a duplicate keeps:</p>
+<ul>
+<li>It keeps every layer and both sign-up forms, including where each form sends its data.</li>
+<li>It drops the page's own code, which held the Zoom meeting id. Without it, the page registers nobody.</li>
+<li>Or the forms keep sending to the previous session's automation, with no error anywhere.</li>
+</ul>
+<p>Separately, Zoom stores no record of where a registrant came from, so sign-ups could not be tied to a channel or a campaign.</p></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<h3 style="margin-top:0">A page template with named slots</h3>
+<p>I mapped one session page into 36 named slots: 30 text slots and 6 image slots, split across the desktop and phone layouts. Each text slot has a length range, and the copy is counted by code, not by eye. Everything else on the page (reviews, stats, footer, button labels) stays as the template.</p>
+<h3>A build pipeline</h3>
+<p>It runs from a work folder per session, with a plan file that says what goes in each slot.</p>
+<ul>
+<li><b>Copy.</b> Only facts from the speaker's own text, keeping its wording on credit. Ads point at this page, so an invented fact is a real problem.</li>
+<li><b>Graphics.</b> Built in Figma, the design tool, so a designer can adjust them: desktop hero, phone hero, instructor card and the company logo, which a script fetches from the company's site. When a photo is too small for a frame, an AI fill extends the background and the original photo is pasted back pixel for pixel. A small Swift tool finds the face and centres the head in each frame.</li>
+<li><b>Page.</b> Built through Framer's Server API, which lets code edit the project. I found that edits made straight on the main version were not saved. Edits made on a branch and then merged were. So every build works on a fresh branch and only merges if it touched nothing but its own page.</li>
+<li><b>Meeting id.</b> The script finds the Zoom meeting by speaker name, title or date, checks its start time against the event, and writes the id into a hidden field in both forms. The id now lives in the form itself, where the build sets it and reads it back.</li>
+</ul>
+<h3>Sign-ups that carry their source</h3>
+<p>A site-wide script on the event site stores the first and last UTM parameters (the campaign tags on a link) when someone lands. At sign-up it sends them with the registration to a Cloudflare Worker, a small program on Cloudflare's servers, which passes an attribution row on to BigQuery, Google's data warehouse. A reporting view joins those rows to Zoom registrations and falls back to the person's last visit to our community when the sign-up carried no tags. How the Worker registers people and sends reminders is its own case study: <a href="zapier-to-worker.html">Moving 39K tasks a month off Zapier</a>.</p>
+<h3>Also built</h3>
+<p>An on-demand version of a recorded masterclass page in Framer, tested end to end on a test page. The visitor picks when to watch, in their own time zone, and the reminders are timed to that choice. One shared setup serves every funnel, so a new one needs no new automation. And a free-class page on the main site, which runs on Builder.io (a visual CMS) over Next.js, with card art made by a small script.</p></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <h2 style="margin-bottom:1rem">The template</h2>
+  <p class="prose" style="margin-bottom:1.75rem">Every slot exists twice, once per layout. The pipeline fills the solid boxes and leaves the dashed grey ones alone.</p>
+  <figure>
+    <div class="wire" aria-hidden="true">
+      <div class="wf">
+        <p class="wf-name">Desktop layout, 1200 px and wider</p>
+        <div class="wf-grid">
+          <div class="s fix">Navigation</div>
+          <div class="s img hero"><span>Hero photo <small>image slot</small></span></div>
+          <div class="wf-cols">
+            <div class="wf-grid">
+              <div class="s"><b>Headline</b><small>also the page title</small></div>
+              <div class="s">Intro, long version<small>380 to 440 characters, bold spans</small></div>
+              <div class="s fix">"What you'll learn"</div>
+              <div class="wf-learn">
+                <div class="s">Learn 1<small>title + text</small></div>
+                <div class="s">Learn 2<small>title + text</small></div>
+                <div class="s">Learn 3<small>title + text</small></div>
+                <div class="s">Learn 4<small>title + text</small></div>
+              </div>
+            </div>
+            <div class="s dark wf-form">
+              <div class="s fix">"Sign Up Now"</div>
+              <div class="s">Date</div>
+              <div class="s">Time, in ET</div>
+              <div class="s fix">First name, email</div>
+              <div class="s hidden">Meeting id<small>hidden field</small></div>
+            </div>
+          </div>
+          <div class="wf-cols even">
+            <div class="wf-card">
+              <div class="s img"><span>Instructor photo</span></div>
+              <div class="s">Name + title</div>
+              <div class="s img" style="min-height:30px"><span>Company logo</span></div>
+            </div>
+            <div class="s">Bio, long version<small>480 to 600 characters, 4 bold spans</small></div>
+          </div>
+          <div class="s fix">Stats, reviews, footer</div>
+        </div>
+      </div>
+      <div class="wf">
+        <p class="wf-name">Phone layout, under 1200 px</p>
+        <div class="wf-grid">
+          <div class="s img hero"><span>Phone hero photo</span></div>
+          <div class="s"><b>Headline</b></div>
+          <div class="s">Intro, short version<small>250 to 300 characters</small></div>
+          <div class="s dark wf-form">
+            <div class="s">Date</div>
+            <div class="s">Time, in ET</div>
+            <div class="s fix">First name, email</div>
+            <div class="s hidden">Meeting id<small>hidden field</small></div>
+          </div>
+          <div class="s">Learn 1 to 4<small>title + text each</small></div>
+          <div class="s img"><span>Instructor photo</span></div>
+          <div class="s">Name, title, logo</div>
+          <div class="s">Bio, short version</div>
+          <div class="s fix">Stats, reviews, footer</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true"><span><i class="k1"></i>Filled per speaker</span><span><i class="k3"></i>Filled, hidden from visitors</span><span><i class="k2"></i>Stays as the template</span></div>
+    <p class="sr-only">Schematic of the session page template. Desktop layout, top to bottom: navigation (fixed); hero photo (filled); then headline, long intro and four "What you'll learn" items with a title and text each (filled), next to a dark sign-up card with date, time and a hidden meeting id field (filled) and the first name and email fields (fixed); then the instructor card with photo, name, title and company logo, next to the long bio (filled); then stats, reviews and footer (fixed). Phone layout, top to bottom: phone hero photo, headline, short intro, sign-up card with date, time and hidden meeting id, four learn items, instructor photo, name, title and logo, short bio (all filled), then stats, reviews and footer (fixed).</p>
+    <figcaption>Schematic of the session-page template, simplified, not to scale. Drawn for this page.</figcaption>
+  </figure>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How it works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Event text and photo</b><p class="nd">The speaker's event text and photo go into a work folder.</p></div></li>
+<li class="fork fan merge" style="--n:2"><ol class="branches"><li><div class="node"><span class="n">2a</span><b class="nl">Write the copy</b><p class="nd">Every text slot, inside its length range.</p></div></li><li><div class="node"><span class="n">2b</span><b class="nl">Build the graphics</b><p class="nd">The four graphics, built in Figma and exported.</p><span class="tags"><span class="tag">Figma</span></span></div></li></ol></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Copy a known-good page</b><p class="nd">Copy a session page in Framer. The copy starts as a draft, so a teammate's publish cannot ship it half-built.</p><span class="tags"><span class="tag">Framer</span></span></div></li>
+<li class="step"><div class="node"><span class="n">4</span><b class="nl">Fill it on a branch</b><p class="nd">On a new branch, write the text, images, page title, description and meeting id. Check every slot, merge, and check again on main.</p><span class="tags"><span class="tag">Framer</span></span></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">5</span><b class="nl">Look at both layouts</b><p class="nd">Screenshot both layouts and look: head centred, nothing overflowing, nothing left from the previous speaker.</p></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">6</span><b class="nl">A person publishes</b><p class="nd">A person clicks Publish. A test sign-up must show up in the Worker's log with every step passed, and as an event in Klaviyo, the email platform.</p><span class="tags"><span class="tag">Klaviyo</span></span></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">7</span><b class="nl">Real sign-ups</b><p class="nd">Real sign-ups go to the Worker with their UTM tags. Zoom registration, the attribution row and the reminders follow.</p><span class="tags"><span class="tag">Zoom</span></span></div></li>
+</ol>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>36</b><span>slots filled from one plan file, across the desktop and phone layouts</span></li><li><b data-count>7</b><span>session pages built through the pipeline between October and November 2026, plus one test build</span></li><li><b data-count>80 s</b><span>for the Framer step of the first full test build, from plan to verified on main</span></li><li><b data-count>4.0 → 3.0 s</b><span>from sign-up to thank-you page, in a like-for-like test, after I measured where the wait came from and removed everything that was not Zoom itself</span></li></ul><p class="note" data-reveal style="margin-top:1.25rem">On one page, the pipeline also published through the API on request, and the test sign-up passed every step in the Worker's log.</p>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag">
+<p>Publishing is still a person's click. Several people publish the same Framer project, and one publish ships everyone's pending changes. An older copy of our site script was once published over a newer one, so the script now carries a version number that anyone can check on the live page.</p>
+<p>Framer's API cannot set where a form sends its data. The pipeline depends on copying a page whose forms are already right. One template still pointed at an automation that was being switched off, so I changed the copy source rather than re-point forms by hand on every page.</p>
+<p>The slot map is tied to one template layout. A redesign means mapping the slots again and running a test build. Photos extended by AI and logos still need a human look, and some companies have no logo file at all, so the logo becomes typed text.</p>
+</div></div>
+  </div>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="zapier-to-worker.html"><span class="mono">Previous</span><strong>Moving 39K tasks a month off Zapier</strong></a>
+      <a href="ai-visibility.html"><span class="mono">Next</span><strong>Fixing what ChatGPT says about us</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

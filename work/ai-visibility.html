@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing what ChatGPT says about us · Pedro Ceccarelli</title>
+<meta name="description" content="How I traced wrong AI answers about a business school back to stale pages, fixed them through change requests, and measured the result.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/ai-visibility.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="Fixing what ChatGPT says about us · Pedro Ceccarelli">
+<meta property="og:description" content="How I traced wrong AI answers about a business school back to stale pages, fixed them through change requests, and measured the result.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/ai-visibility.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/ai-visibility.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fixing what ChatGPT says about us, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/ai-visibility.jpg">
+<meta name="twitter:image:alt" content="Fixing what ChatGPT says about us, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/ai-visibility.html#article",
+   "headline": "Fixing what ChatGPT says about us",
+   "description": "How I traced wrong AI answers about a business school back to stale pages, fixed them through change requests, and measured the result.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/ai-visibility.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/ai-visibility.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-11-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Fixing what ChatGPT says about us",
+     "item": "https://pedrocecc10.github.io/work/ai-visibility.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>Fixing what ChatGPT says about us</h1>
+    <p class="summary">AI assistants were quoting an old price for our programme. I traced the wrong answers back to the pages feeding them, fixed those pages through an approval process, and measured the change.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Analysis, fixes and measurement</dd></div>
+        <div><dt>When</dt><dd>October to November 2026</dd></div>
+        <div><dt>Stack</dt><dd>Peec AI, Search Console, Next.js on Vercel, Builder.io, IndexNow</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>I tracked 45 prompts across ChatGPT, Gemini and Google AI Overviews with Peec AI, a tool that records what AI assistants answer to a fixed set of questions.</p>
+<p>In ChatGPT, an outdated price was the main price in 61% of the answers that gave a price. The current price led in 1 answer out of 38.</p>
+<p>I traced it to three sources: 24 pages on the site that still showed the old price, old copies of programme pages, and an old course platform that was still online.</p>
+<p>Separately, the blog index linked to only 1 post in its server HTML (the version search engines read first). And 32 of the 111 posts had no internal link pointing at them.</p></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<p>A change-request process. Every change is:</p>
+<ul>
+<li>written down with evidence,</li>
+<li>approved by the site owner,</li>
+<li>shipped as a small pull request or an edit in Builder.io, the site's content editor,</li>
+<li>checked live the way Googlebot sees it,</li>
+<li>submitted through IndexNow (a way to tell search engines a page changed) and Search Console (Google's report on how the site does in search),</li>
+<li>logged, and measured against a two-week Search Console baseline.</li>
+</ul>
+<p>Batch 1 had 20 change requests. Two small scripts of my own check the live site against them.</p></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How it works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Ask the tracked prompts</b><p class="nd">Ask them and read the answers.</p><span class="tags"><span class="tag">Peec AI</span></span></div></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Trace the source</b><p class="nd">Trace each wrong answer to the page that feeds it.</p></div></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Write change requests</b><p class="nd">Write the fixes as change requests.</p></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">4</span><b class="nl">Approval</b><p class="nd">Get approval from the site owner.</p></div></li>
+<li class="step"><div class="node"><span class="n">5</span><b class="nl">Ship small</b><p class="nd">One pull request or one editor change at a time.</p><span class="tags"><span class="tag">Next.js</span><span class="tag">Builder.io</span></span></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">6</span><b class="nl">Verify live</b><p class="nd">Verify live and request indexing.</p><span class="tags"><span class="tag">IndexNow</span><span class="tag">Search Console</span></span></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">7</span><b class="nl">Re-measure</b><p class="nd">Re-measure against the baseline.</p></div></li>
+</ol>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>24 → 0</b><span>pages showing the old price</span></li><li><b data-count>41 / 41</b><span>stale pages redirected, all still correct a month later</span></li><li><b data-count>1 → 111</b><span>post links on the blog index. Posts with no internal link went from 32 to 3.</span></li><li><b data-count>10.6 → 8.4</b><span>average position, while clicks to faculty pages more than tripled between the baseline and the latest two-week window</span></li></ul><p class="note" data-reveal style="margin-top:1.25rem">51 URLs were submitted through IndexNow.</p>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag">
+<p>This fixed what AI answers say when someone asks about the school by name. Showing up in answers to category questions, where no brand is named, is the unsolved part and the next phase.</p>
+<p>Blog rankings also dipped in mid-November, and I have not explained that yet.</p>
+</div></div>
+  </div>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="landing-pages.html"><span class="mono">Previous</span><strong>Landing pages from a text file and a photo</strong></a>
+      <a href="verified-certificates.html"><span class="mono">Next</span><strong>Certificates anyone can verify</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

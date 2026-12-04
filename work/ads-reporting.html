@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proving a new data pipeline before trusting it · Pedro Ceccarelli</title>
+<meta name="description" content="How I replaced an ad-data feed under every revenue dashboard without changing anything downstream, and proved the new data with daily parity checks.">
+<!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
+<link rel="canonical" href="https://pedrocecc10.github.io/work/ads-reporting.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pedro Ceccarelli">
+<meta property="og:title" content="Proving a new data pipeline before trusting it · Pedro Ceccarelli">
+<meta property="og:description" content="How I replaced an ad-data feed under every revenue dashboard without changing anything downstream, and proved the new data with daily parity checks.">
+<meta property="og:url" content="https://pedrocecc10.github.io/work/ads-reporting.html">
+<meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/ads-reporting.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Proving a new data pipeline before trusting it, a case study by Pedro Ceccarelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/ads-reporting.jpg">
+<meta name="twitter:image:alt" content="Proving a new data pipeline before trusting it, a case study by Pedro Ceccarelli">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://pedrocecc10.github.io/work/ads-reporting.html#article",
+   "headline": "Proving a new data pipeline before trusting it",
+   "description": "How I replaced an ad-data feed under every revenue dashboard without changing anything downstream, and proved the new data with daily parity checks.",
+   "author": {
+    "@type": "Person",
+    "@id": "https://pedrocecc10.github.io/#person",
+    "name": "Pedro Ceccarelli",
+    "url": "https://pedrocecc10.github.io/"
+   },
+   "image": "https://pedrocecc10.github.io/assets/img/og/ads-reporting.jpg",
+   "mainEntityOfPage": "https://pedrocecc10.github.io/work/ads-reporting.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://pedrocecc10.github.io/#website",
+    "url": "https://pedrocecc10.github.io/",
+    "name": "Pedro Ceccarelli"
+   },
+   "datePublished": "2026-11-01"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pedro Ceccarelli",
+     "item": "https://pedrocecc10.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://pedrocecc10.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Proving a new data pipeline before trusting it",
+     "item": "https://pedrocecc10.github.io/work/ads-reporting.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<script>(function(h){h.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)h.classList.add('vt')});setTimeout(function(){h.classList.contains('rv')||h.classList.remove('js')},3000)})(document.documentElement)</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/builder-mark.webp"><img src="../assets/img/builder-mark.png" alt="Line drawing of a builder in a hard hat laying bricks" width="160" height="150" decoding="async"></picture><span>Pedro Ceccarelli</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#story">Story</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
+
+  <header class="wrap case-head">
+    <h1>Proving a new data pipeline before trusting it</h1>
+    <p class="summary">Our revenue reporting took its ad numbers from one data feed, and that feed was being replaced. I built the new one to match the old one column for column, then checked them against each other every day.</p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>New views, parity checks and migration plan</dd></div>
+        <div><dt>When</dt><dd>October to November 2026</dd></div>
+        <div><dt>Stack</dt><dd>BigQuery, SQL, Airbyte, Python</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>The problem</h2>
+    <div class="prose">
+<p>Ad data was moving from one ingestion tool, Coupler.io, to another, Airbyte. Both copy data from ad platforms into BigQuery, Google's data warehouse. Revenue reporting read from the old feed, and it had quirks:</p>
+<ul>
+<li>It rounded costs to whole euros.</li>
+<li>It had a hidden grain: one row per date, campaign and ad network.</li>
+<li>A column labelled CPC was really cost per conversion.</li>
+<li>It never re-pulled past days, so conversions went stale.</li>
+</ul></div>
+  </div>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I built</h2>
+    <div class="prose">
+<ul>
+<li>New BigQuery views that reproduce the old column contract exactly: Google Ads 17 of 17 columns, Meta 16 of 16. Nothing downstream has to change.</li>
+<li>Custom Airbyte streams with a 30-day conversion window, so recent days keep updating.</li>
+<li>Parity SQL that compares old and new per day and per column, and classifies every difference.</li>
+<li>A daily read-only parity check.</li>
+<li>Rollback SQL, ready before anything switches.</li>
+</ul></div>
+  </div>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">How it works</h2>
+  <ol class="flow" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Inventory</b><p class="nd">Every old table and who reads it.</p><span class="tags"><span class="tag">BigQuery</span></span></div></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Load the new streams</b><p class="nd">Custom streams with a 30-day conversion window, so recent days keep updating.</p><span class="tags"><span class="tag">Airbyte</span></span></div></li>
+<li class="step"><div class="node"><span class="n">3</span><b class="nl">Build the new views</b><p class="nd">Next to the old tables, with the same columns.</p><span class="tags"><span class="tag">BigQuery</span></span></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">4</span><b class="nl">Compare and classify</b><p class="nd">Day by day and column by column, and classify each difference.</p><span class="tags"><span class="tag">SQL</span></span></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">5</span><b class="nl">Run the check daily</b><p class="nd">A read-only parity check, every day.</p></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">6</span><b class="nl">Cut over</b><p class="nd">Only after sign-off.</p></div></li>
+</ol>
+</section>
+<section class="block">
+  <h2 data-reveal style="margin-bottom:1.75rem">Results</h2>
+  <ul class="results" data-stagger="70"><li><b data-count>581</b><span>days of Google Ads spend compared in the first full check</span></li><li><b data-count>5 weeks</b><span>in which the OLD feed had double-counted Performance Max campaigns (a Google Ads campaign type). The comparison found it.</span></li><li><b data-count>16 / 16</b><span>columns matched row by row on Meta's settled days</span></li><li><b data-count>0</b><span>unexplained differences three weeks later, across 602 days checked</span></li></ul>
+</section>
+<section class="block" data-reveal>
+  <div class="block-grid">
+    <h2>What I'd flag</h2>
+    <div class="prose">
+<div class="flag">
+<p>My first run blamed the old feed for a second difference. It was actually a duplicate row in an older stream on the new side. Classifying differences per column is what caught it.</p>
+<p>The views still run in parallel. The cutover waits for sign-off, and eleven finance views follow in January.</p>
+</div></div>
+  </div>
+</section>
+  </div>
+
+  <nav class="pager" data-reveal="fade" aria-label="More case studies">
+    <div class="wrap">
+      <a href="verified-certificates.html"><span class="mono">Previous</span><strong>Certificates anyone can verify</strong></a>
+      <a href="email-system.html"><span class="mono">Next</span><strong>An email system that checks itself</strong></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="line">Pedro Ceccarelli</p>
+      <p class="small"><a href="mailto:pceccarelli81@gmail.com">pceccarelli81@gmail.com</a></p>
+    </div>
+    <picture><source type="image/webp" srcset="../assets/img/builder-back.webp"><img src="../assets/img/builder-back.png" alt="The builder seen from behind, laying a brick wall" width="448" height="264" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
