@@ -12,7 +12,7 @@
     pts = pts.filter(function (p) { return now - p.t < 900; });
     if (!pts.length && !dirty) { running = false; return; }
     dirty = false;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = "#111";
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#eee";
     for (var y = GAP / 2; y < H; y += GAP) for (var x = GAP / 2; x < W; x += GAP) {
       var heat = 0;
       for (var i = 0; i < pts.length; i++) {
