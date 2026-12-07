@@ -1,18 +1,17 @@
 # Pedro Ceccarelli
 
-> Pedro Ceccarelli. Operations & GTM Engineering at Augment, an online business school, in Paris.
+> Pedro Ceccarelli
 
-I build and run the systems behind go-to-market: data, automation, revenue operations, email and web. I work AI-native, which is how one person ships what usually takes a team.
+Operations & GTM Engineering. Data pipelines, automation and lifecycle systems.
 
 ## Case studies
 
-- [Moving 39K tasks a month off Zapier](https://pedrocecc10.github.io/work/zapier-to-worker.html): The automations behind our live-session sign-ups and reminders used more of our Zapier account than anything else and failed about 200 times a month. I rebuilt them as a small service, proved it matched, and switched over with no gap.
-- [Landing pages from a text file and a photo](https://pedrocecc10.github.io/work/landing-pages.html): Every live session gets its own registration page. Each one used to be a hand-made copy of the last. I built a pipeline that turns the speaker's event text and photo into a finished draft page, checks that sign-ups reach the right session, and ties every sign-up to its source in the warehouse.
-- [Fixing what ChatGPT says about us](https://pedrocecc10.github.io/work/ai-visibility.html): AI assistants were quoting an old price for our programme. I traced the wrong answers back to the pages feeding them, fixed those pages through an approval process, and measured the change.
-- [Certificates anyone can verify](https://pedrocecc10.github.io/work/verified-certificates.html): Course certificates used to be PDFs sent by Gmail, with no way for an employer to check one. I built a public registry where every certificate has an ID and its own page.
-- [Proving a new data pipeline before trusting it](https://pedrocecc10.github.io/work/ads-reporting.html): Our revenue reporting took its ad numbers from one data feed, and that feed was being replaced. I built the new one to match the old one column for column, then checked them against each other every day.
-- [An email system that checks itself](https://pedrocecc10.github.io/work/email-system.html): Our automated emails could reach the wrong people, and some live emails had defects nobody had caught. I audited every flow, fixed the logic, and built a studio that checks each email before it goes up.
-- [Zap Village](https://pedrocecc10.github.io/work/zap-village.html): 144 Zaps, and the only way to see their health was to open them one at a time. In two days I built a live 3D map where every Zap is a robot that shows how it is doing.
+- [Workflow automation cost optimization](https://pedrocecc10.github.io/work/zapier-to-worker.html): The automations behind our live-session sign-ups and reminders used more of our Zapier account than anything else and failed about 200 times a month. I rebuilt them as a small service, proved it matched, and switched over with no gap.
+- [Automated landing page pipeline](https://pedrocecc10.github.io/work/landing-pages.html): Every live session gets its own registration page. Each one used to be a hand-made copy of the last. I built a pipeline that turns the speaker's event text and photo into a finished draft page, checks that sign-ups reach the right session, and ties every sign-up to its source in the warehouse.
+- [SEO & AEO strategy and implementation](https://pedrocecc10.github.io/work/ai-visibility.html): AI assistants were quoting an old price for our programme. I traced the wrong answers back to the pages feeding them, fixed those pages through an approval process, and measured the change.
+- [Verifiable credentials platform](https://pedrocecc10.github.io/work/verified-certificates.html): Course certificates used to be PDFs sent by Gmail, with no way for an employer to check one. I built a public registry where every certificate has an ID and its own page.
+- [Data pipeline migration and validation](https://pedrocecc10.github.io/work/ads-reporting.html): Our revenue reporting took its ad numbers from one data feed, and that feed was being replaced. I built the new one to match the old one column for column, then checked them against each other every day.
+- [Email infrastructure and QA automation](https://pedrocecc10.github.io/work/email-system.html): Our automated emails could reach the wrong people, and some live emails had defects nobody had caught. I audited every flow, fixed the logic, and built a studio that checks each email before it goes up.
 
 ## Elsewhere
 

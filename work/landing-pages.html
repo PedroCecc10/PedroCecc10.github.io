@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landing pages from a text file and a photo · Pedro Ceccarelli</title>
+<title>Automated landing page pipeline · Pedro Ceccarelli</title>
 <meta name="description" content="How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.">
 <!-- meta:start (written by _work/set_site_url.py; edit the script, not this block) -->
 <link rel="canonical" href="https://pedrocecc10.github.io/work/landing-pages.html">
@@ -13,16 +13,16 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pedro Ceccarelli">
-<meta property="og:title" content="Landing pages from a text file and a photo · Pedro Ceccarelli">
+<meta property="og:title" content="Automated landing page pipeline · Pedro Ceccarelli">
 <meta property="og:description" content="How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.">
 <meta property="og:url" content="https://pedrocecc10.github.io/work/landing-pages.html">
 <meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/landing-pages.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Landing pages from a text file and a photo, a case study by Pedro Ceccarelli">
+<meta property="og:image:alt" content="Automated landing page pipeline, a case study by Pedro Ceccarelli">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pedrocecc10.github.io/assets/img/og/landing-pages.jpg">
-<meta name="twitter:image:alt" content="Landing pages from a text file and a photo, a case study by Pedro Ceccarelli">
+<meta name="twitter:image:alt" content="Automated landing page pipeline, a case study by Pedro Ceccarelli">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -30,7 +30,7 @@
   {
    "@type": "Article",
    "@id": "https://pedrocecc10.github.io/work/landing-pages.html#article",
-   "headline": "Landing pages from a text file and a photo",
+   "headline": "Automated landing page pipeline",
    "description": "How I turned live-session registration pages from hand-made Framer copies into a pipeline: copy, graphics, page build, sign-up check and attribution.",
    "author": {
     "@type": "Person",
@@ -67,7 +67,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Landing pages from a text file and a photo",
+     "name": "Automated landing page pipeline",
      "item": "https://pedrocecc10.github.io/work/landing-pages.html"
     }
    ]
@@ -139,7 +139,7 @@
   <div class="wrap crumb"><a href="../index.html#work">All work</a></div>
 
   <header class="wrap case-head">
-    <h1>Landing pages from a text file and a photo</h1>
+    <h1>Automated landing page pipeline</h1>
     <p class="summary">Every live session gets its own registration page. Each one used to be a hand-made copy of the last. I built a pipeline that turns the speaker's event text and photo into a finished draft page, checks that sign-ups reach the right session, and ties every sign-up to its source in the warehouse.</p>
   </header>
 
@@ -184,7 +184,7 @@
 <li><b>Meeting id.</b> The script finds the Zoom meeting by speaker name, title or date, checks its start time against the event, and writes the id into a hidden field in both forms. The id now lives in the form itself, where the build sets it and reads it back.</li>
 </ul>
 <h3>Sign-ups that carry their source</h3>
-<p>A site-wide script on the event site stores the first and last UTM parameters (the campaign tags on a link) when someone lands. At sign-up it sends them with the registration to a Cloudflare Worker, a small program on Cloudflare's servers, which passes an attribution row on to BigQuery, Google's data warehouse. A reporting view joins those rows to Zoom registrations and falls back to the person's last visit to our community when the sign-up carried no tags. How the Worker registers people and sends reminders is its own case study: <a href="zapier-to-worker.html">Moving 39K tasks a month off Zapier</a>.</p>
+<p>A site-wide script on the event site stores the first and last UTM parameters (the campaign tags on a link) when someone lands. At sign-up it sends them with the registration to a Cloudflare Worker, a small program on Cloudflare's servers, which passes an attribution row on to BigQuery, Google's data warehouse. A reporting view joins those rows to Zoom registrations and falls back to the person's last visit to our community when the sign-up carried no tags. How the Worker registers people and sends reminders is its own case study: <a href="zapier-to-worker.html">Workflow automation cost optimization</a>.</p>
 <h3>Also built</h3>
 <p>An on-demand version of a recorded masterclass page in Framer, tested end to end on a test page. The visitor picks when to watch, in their own time zone, and the reminders are timed to that choice. One shared setup serves every funnel, so a new one needs no new automation. And a free-class page on the main site, which runs on Builder.io (a visual CMS) over Next.js, with card art made by a small script.</p></div>
   </div>
@@ -286,8 +286,8 @@
 
   <nav class="pager" data-reveal="fade" aria-label="More case studies">
     <div class="wrap">
-      <a href="zapier-to-worker.html"><span class="mono">Previous</span><strong>Moving 39K tasks a month off Zapier</strong></a>
-      <a href="ai-visibility.html"><span class="mono">Next</span><strong>Fixing what ChatGPT says about us</strong></a>
+      <a href="zapier-to-worker.html"><span class="mono">Previous</span><strong>Workflow automation cost optimization</strong></a>
+      <a href="ai-visibility.html"><span class="mono">Next</span><strong>SEO & AEO strategy and implementation</strong></a>
     </div>
   </nav>
 </main>

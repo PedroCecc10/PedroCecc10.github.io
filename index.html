@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pedro Ceccarelli">
 <meta property="og:title" content="Pedro Ceccarelli · Operations &amp; GTM Engineering">
-<meta property="og:description" content="Seven case studies in data, automation, revenue operations, email and web, built AI-native.">
+<meta property="og:description" content="Six case studies in data, automation, revenue operations, email and web.">
 <meta property="og:url" content="https://pedrocecc10.github.io/">
 <meta property="og:image" content="https://pedrocecc10.github.io/assets/img/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -100,21 +100,23 @@
 
 <main id="main" tabindex="-1">
 
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="brandline">
-      <p aria-hidden="true">keep building</p>
-      <picture><source type="image/webp" srcset="assets/img/builder.webp"><img src="assets/img/builder.png" alt="" width="496" height="464" decoding="async"></picture>
-    </div>
-    <div class="hero-grid">
-      <h1 id="hero-title"><strong>Pedro Ceccarelli.</strong> Operations &amp; GTM Engineering at Augment, an online business school, in Paris.</h1>
-      <div>
-        <p class="lede">I build and run the systems behind go-to-market: data, automation, revenue operations, email and web. I work AI-native, which is how one person ships what usually takes a team.</p>
-        <div class="hero-links">
-          <a class="button" href="#work">See the work</a>
-          <a class="button ghost" href="#contact">Get in touch</a>
-        </div>
+  <section class="welcome" aria-labelledby="hero-title">
+    <canvas class="welcome-field" aria-hidden="true"></canvas>
+    <div class="wrap welcome-grid">
+      <div class="welcome-copy">
+        <p class="eyebrow mono"><span class="live" aria-hidden="true"></span>Augment · Paris</p>
+        <h1 id="hero-title">Pedro Ceccarelli</h1>
+        <p class="lede"><strong>Operations &amp; GTM Engineering.</strong> Data pipelines, automation and lifecycle systems.</p>
+        <p class="sig"><span class="mono">keep building</span></p>
       </div>
+      <nav class="index" aria-label="Sections">
+        <a href="#work"><span class="no mono">01</span><b>Work</b><span class="cap">Six systems built in 2026</span></a>
+        <a href="#how-i-work"><span class="no mono">02</span><b>How I work</b><span class="cap">My Claude Code setup</span></a>
+        <a href="#story"><span class="no mono">03</span><b>Story</b><span class="cap">Brazil, Sweden, Paris</span></a>
+        <a href="#contact"><span class="no mono">04</span><b>Contact</b><span class="cap">Email, LinkedIn, GitHub</span></a>
+      </nav>
     </div>
+    <a class="scroll-cue mono" href="#work" aria-label="Scroll to the work">scroll</a>
   </section>
 
   <section class="numbers" aria-label="Scale of the systems I run">
@@ -131,64 +133,56 @@
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="work-title">work</h2>
-        <p>Seven systems I built at Augment in 2026. Each page covers the problem, what I built, how it works, the results, and what I would flag.</p>
+        <h2 id="work-title">selected work</h2>
+        <p>Six systems I built at Augment in 2026. Each page covers the problem, how it works, the results and what I would flag.</p>
       </div>
       <ul class="wall" data-stagger="70">
         <li>
           <a class="brick" href="work/zapier-to-worker.html">
             <span class="when mono">Nov 2026</span>
-            <h3>Moving 39K tasks a month off Zapier</h3>
-            <p class="result">Live-session sign-ups and reminders rebuilt as code. 236 sign-ups in the first 24 hours, 0 errors.</p>
+            <h3>Workflow automation cost optimization</h3>
+            <p class="result">Zapier usage was running at about 2× our plan. The live-session workflows, 43% of all tasks, rebuilt as a Cloudflare Worker: 0 errors at launch.</p>
             <p class="stack">Cloudflare Workers · D1 · Zoom · HubSpot · Klaviyo</p>
           </a>
         </li>
         <li>
           <a class="brick" href="work/landing-pages.html">
             <span class="when mono">Jul–Nov 2026</span>
-            <h3>Landing pages from a text file and a photo</h3>
-            <p class="result">A pipeline writes the copy, builds the graphics in Figma and fills the Framer page. 7 pages built, every sign-up attributed in BigQuery.</p>
+            <h3>Automated landing page pipeline</h3>
+            <p class="result">Copy, Figma graphics and Framer publishing in one pipeline. 7 pages shipped, 100% of sign-ups attributed in BigQuery.</p>
             <p class="stack">Framer Server API · Figma · Cloudflare Workers · BigQuery · Klaviyo</p>
           </a>
         </li>
         <li>
           <a class="brick" href="work/ai-visibility.html">
             <span class="when mono">Oct–Nov 2026</span>
-            <h3>Fixing what ChatGPT says about us</h3>
-            <p class="result">An old price on 24 pages, now on 0. The blog index went from 1 post link to 111.</p>
+            <h3>SEO & AEO strategy and implementation</h3>
+            <p class="result">Outdated pricing removed from 24 pages. Blog index internal links: 1 → 111.</p>
             <p class="stack">Peec AI · Search Console · Next.js · IndexNow</p>
           </a>
         </li>
         <li>
           <a class="brick" href="work/verified-certificates.html">
             <span class="when mono">Oct 2026</span>
-            <h3>Certificates anyone can verify</h3>
-            <p class="result">Every certificate gets a public ID and page. 25 Zaps switched over in five minutes.</p>
+            <h3>Verifiable credentials platform</h3>
+            <p class="result">A public ID and verification page for every certificate. 25 automations cut over in 5 minutes.</p>
             <p class="stack">Vercel · Supabase · Three.js · Klaviyo</p>
           </a>
         </li>
         <li>
           <a class="brick" href="work/ads-reporting.html">
             <span class="when mono">Oct–Nov 2026</span>
-            <h3>Proving a new data pipeline before trusting it</h3>
-            <p class="result">602 days of ad data checked, 0 unexplained differences, and a double count found in the old feed.</p>
+            <h3>Data pipeline migration and validation</h3>
+            <p class="result">602 days of ad spend reconciled: 0 unexplained differences, and a double count caught in the legacy feed.</p>
             <p class="stack">BigQuery · SQL · Airbyte · Python</p>
           </a>
         </li>
         <li>
           <a class="brick" href="work/email-system.html">
             <span class="when mono">Oct–Nov 2026</span>
-            <h3>An email system that checks itself</h3>
-            <p class="result">8 audience splits that excluded nobody, fixed. Every new email checked before it is uploaded.</p>
+            <h3>Email infrastructure and QA automation</h3>
+            <p class="result">8 broken audience segments fixed. 100% of new emails pass automated checks before upload.</p>
             <p class="stack">Klaviyo · MJML · Playwright · Node</p>
-          </a>
-        </li>
-        <li>
-          <a class="brick" href="work/zap-village.html">
-            <span class="when mono">Sep 2026</span>
-            <h3>Zap Village</h3>
-            <p class="result">144 Zaps as robots on a live 3D map, so a failing one stands out at a glance.</p>
-            <p class="stack">JavaScript · Three.js · WebGL · Node</p>
           </a>
         </li>
       </ul>
@@ -202,10 +196,10 @@
         <p>Smaller pieces from the same year, one line each.</p>
       </div>
       <ul class="list" data-stagger="50">
-        <li><span class="k">Revenue operations</span><p>Sales attribution in HubSpot, the CRM, and a monthly commission workbook generated straight from BigQuery.</p></li>
+        <li><span class="k">Revenue operations</span><p>Sales attribution in HubSpot and a monthly commission workbook generated from BigQuery.</p></li>
         <li><span class="k">Pricing audit</span><p>An inventory of 249 price pages and 60 checkout-link combinations.</p></li>
-        <li><span class="k">API quotas</span><p>An audit of API usage that cut one sync job from about 618 calls per run to 8.</p></li>
-        <li><span class="k">Support</span><p>Intercom, the support chat, connected to member identity, so support sees who is writing.</p></li>
+        <li><span class="k">API quotas</span><p>An API usage audit that cut one sync job from ~618 calls per run to 8.</p></li>
+        <li><span class="k">Support</span><p>Intercom connected to member accounts, so support sees who is writing.</p></li>
         <li><span class="k">Support</span><p>A casebook of 889 past support cases for the team's reply-drafting agent.</p></li>
       </ul>
     </div>
@@ -215,7 +209,7 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="how-title">how i work</h2>
-        <p>I build with Claude Code, Anthropic's coding agent, every day. I set it up so it remembers context between sessions, keeps its usage in check and runs routine jobs on a schedule.</p>
+        <p>I build with Claude Code, Anthropic's coding agent, every day. I set it up to remember context between sessions, track its own usage and run routine jobs on a schedule.</p>
       </div>
       <ol class="flow wide" aria-label="How my Claude Code setup is organised" data-reveal="flow">
 <li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Claude Code, every day</b><p class="nd">Building, checking and shipping, one task per session.</p></div></li>
@@ -291,5 +285,6 @@
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/builder.js" defer></script>
 </body>
 </html>
