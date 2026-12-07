@@ -111,7 +111,7 @@
       </div>
       <nav class="index" aria-label="Sections">
         <a href="#work"><span class="no mono">01</span><b>Work</b><span class="cap">Six systems built in 2026</span></a>
-        <a href="#how-i-work"><span class="no mono">02</span><b>How I work</b><span class="cap">My Claude Code setup</span></a>
+        <a href="#how-i-work"><span class="no mono">02</span><b>How I work</b><span class="cap">From audit to production</span></a>
         <a href="#story"><span class="no mono">03</span><b>Story</b><span class="cap">Brazil, Sweden, Paris</span></a>
         <a href="#contact"><span class="no mono">04</span><b>Contact</b><span class="cap">Email, LinkedIn, GitHub</span></a>
       </nav>
@@ -133,7 +133,7 @@
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 id="work-title">selected work</h2>
+        <h2 id="work-title">projects</h2>
         <p>Six systems I built at Augment in 2026. Each page covers the problem, how it works, the results and what I would flag.</p>
       </div>
       <ul class="wall" data-stagger="70">
@@ -209,11 +209,14 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="how-title">how i work</h2>
-        <p>I build with Claude Code, Anthropic's coding agent, every day. I set it up to remember context between sessions, track its own usage and run routine jobs on a schedule.</p>
+        <p>Every system above went through the same four steps. AI coding agents speed up the build; the architecture, the checks and the call to ship stay with me.</p>
       </div>
-      <ol class="flow wide" aria-label="How my Claude Code setup is organised" data-reveal="flow">
-<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Claude Code, every day</b><p class="nd">Building, checking and shipping, one task per session.</p></div></li>
-<li class="fork fan many" style="--n:4"><ol class="branches"><li><div class="node"><span class="n">2a</span><b class="nl">About 20 skills</b><p class="nd">My own playbooks for emails, landing pages, SEO and reporting.</p></div></li><li><div class="node"><span class="n">2b</span><b class="nl">About 170 notes</b><p class="nd">They carry context from one session to the next.</p></div></li><li><div class="node"><span class="n">2c</span><b class="nl">Hooks</b><p class="nd">Log every model call to a usage ledger (31,110 calls across 314 sessions so far) and nudge me to start a fresh session when one gets long.</p></div></li><li><div class="node"><span class="n">2d</span><b class="nl">Scheduled jobs</b><p class="nd">Backups and reports that run on their own.</p></div></li></ol></li>
+      <ol class="flow wide" aria-label="How I take a system from audit to production" data-reveal="flow">
+<li class="step"><div class="node" data-kind="start"><span class="n">1</span><b class="nl">Audit</b><p class="nd">Measure what exists before changing it: run history, data, costs and failure rates. 249 price pages inventoried, an API sync cut from ~618 calls per run to 8.</p></div></li>
+<li class="step"><div class="node"><span class="n">2</span><b class="nl">Build in code</b><p class="nd">Small services, SQL views and scripts under version control, in place of manual steps and one-off automations.</p></div></li>
+<li class="step"><div class="node" data-kind="check"><span class="n">3</span><b class="nl">Prove it</b><p class="nd">Run the new system next to the old one until they match: shadow mode, parity checks over 602 days of data, automated QA on every email.</p></div></li>
+<li class="step"><div class="node" data-kind="result"><span class="n">4</span><b class="nl">Run it</b><p class="nd">Switch over with no gap, then monitor, schedule the routine jobs and document it so someone else can take it over.</p></div></li>
+</ol></li>
 </ol>
     </div>
   </section>
@@ -249,7 +252,6 @@
             <li><span>Portuguese</span><span class="mono">native</span></li>
             <li><span>English</span><span class="mono">fluent</span></li>
             <li><span>Spanish</span><span class="mono">intermediate</span></li>
-            <li><span>Swedish</span><span class="mono">basic</span></li>
             <li><span>French</span><span class="mono">basic</span></li>
           </ul>
         </div>
