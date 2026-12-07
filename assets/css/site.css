@@ -607,9 +607,7 @@ figure.tall img { max-height: 760px; width: auto; margin-inline: auto; }
    the mini builder walks on (assets/js/builder.js). The dot field lights up along the pointer's trail. */
 .welcome {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: calc(100svh - 88px);
-  display: flex; flex-direction: column; justify-content: center;
-  padding-block: clamp(2.5rem, 6vh, 5rem) clamp(5rem, 12vh, 7rem);
+  padding-block: clamp(2rem, 4vh, 3rem) clamp(2.5rem, 5vh, 3.5rem);
 }
 .welcome-field { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .welcome-grid { display: grid; gap: 3rem 4rem; align-items: end; }
@@ -658,3 +656,6 @@ figure.tall img { max-height: 760px; width: auto; margin-inline: auto; }
 @media (prefers-reduced-motion: reduce) { .live, .scroll-cue::after { animation: none; } }
 @media (max-width: 979px) { .welcome { min-height: auto; } .scroll-cue { display: none; } }
 @media print { .welcome-field, .scroll-cue { display: none; } }
+
+.rules p b { display: block; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.35rem; color: var(--ink); }
+.rules p { color: var(--ink-2); }
